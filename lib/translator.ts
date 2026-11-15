@@ -1,3 +1,9 @@
+import {
+  isLinkOnlyComment,
+  maskCommentLinks,
+  stripCommentLinks,
+} from "@/lib/comment-links";
+
 export type SupportedLanguage = {
   code: string;
   name: string;
@@ -810,7 +816,7 @@ const COMMON_ENGLISH_WORDS = new Set([
 ]);
 
 export function isFastEnglishText(text: string): boolean {
-  const trimmed = text.trim();
+  const trimmed = stripCommentLinks(text).trim();
   if (!trimmed) return false;
   if (!/^[a-zA-Z0-9\s,.'!?"“”‘’\-–—:;()\[\]{}…/]+$/.test(trimmed)) {
     return false;
@@ -847,6 +853,18 @@ export async function translateCommentText(
     return translationCache.get(cacheKey)!;
   }
 
+  if (isLinkOnlyComment(trimmed)) {
+    const result: TranslationResult = {
+      translatedText: trimmed,
+      detectedSourceLang: targetLang,
+      sourceLangName: getLanguageName(targetLang),
+      isSameLanguage: true,
+      isUnrecognizedLanguage: false,
+    };
+    translationCache.set(cacheKey, result);
+    return result;
+  }
+
   // Fast-path: If target language is English and text is clearly English, return immediately
   if (targetLang.toLowerCase().startsWith("en") && isFastEnglishText(trimmed)) {
     const result: TranslationResult = {
@@ -859,6 +877,10 @@ export async function translateCommentText(
     translationCache.set(cacheKey, result);
     return result;
   }
+
+  const { maskedText, hasLinks, convertPreservingPlaceholders, restore } =
+    maskCommentLinks(trimmed);
+  const nonLinkText = hasLinks ? stripCommentLinks(trimmed).trim() : trimmed;
 
   let translated = "";
   let detectedLang = "";
@@ -889,24 +911,26 @@ export async function translateCommentText(
   }
 
   // Step 1: Direct translation with auto-detect
-  const direct = await fetchGoogleTranslate(trimmed, "auto", targetLang);
+  const direct = await fetchGoogleTranslate(maskedText, "auto", targetLang);
   if (direct) {
     translated = direct.text;
     detectedLang = direct.lang;
   }
 
   // Step 2: If the text is in Latin script or mixed characters and either unchanged or matches a transliteration signature
-  const isLatinScript = /^[a-zA-Z\s,.'!?"“”‘’\-–—:;()\[\]{}…0-9/]+$/.test(trimmed);
+  const isLatinScript =
+    Boolean(nonLinkText) &&
+    /^[a-zA-Z\s,.'!?"“”‘’\-–—:;()\[\]{}…0-9/]+$/.test(nonLinkText);
   const isUnchangedOrRaw =
     !translated ||
-    translated.trim().toLowerCase() === trimmed.toLowerCase() ||
+    translated.trim().toLowerCase() === maskedText.toLowerCase() ||
     ["ja", "zh", "zh-CN", "zh-TW", "ko", "ar", "ru", "el", "iw", "he", "hi", "sn", "luo", "id"].includes(
       detectedLang,
     );
 
   if (isLatinScript && isUnchangedOrRaw) {
     const candidates = [...TRANSLITERATION_PIPELINE]
-      .filter((h) => h.detect(trimmed, detectedLang))
+      .filter((h) => h.detect(nonLinkText, detectedLang))
       .sort((a, b) => {
         const aPrior = a.priorityMatch(detectedLang) ? 1 : 0;
         const bPrior = b.priorityMatch(detectedLang) ? 1 : 0;
@@ -914,17 +938,20 @@ export async function translateCommentText(
       });
 
     for (const handler of candidates) {
-      const converted = handler.convert(trimmed);
-      if (converted && converted.toLowerCase() !== trimmed.toLowerCase()) {
+      const converted = convertPreservingPlaceholders(maskedText, (segment) =>
+        handler.convert(segment),
+      );
+      if (converted && converted.toLowerCase() !== maskedText.toLowerCase()) {
         const transResult = await fetchGoogleTranslate(converted, handler.langCode, targetLang);
         if (
           transResult &&
           transResult.text &&
-          transResult.text.trim().toLowerCase() !== trimmed.toLowerCase() &&
+          transResult.text.trim().toLowerCase() !== maskedText.toLowerCase() &&
           transResult.text.trim() !== converted
         ) {
+          const restoredText = hasLinks ? restore(transResult.text) : transResult.text;
           const result: TranslationResult = {
-            translatedText: transResult.text,
+            translatedText: restoredText.trim() || trimmed,
             detectedSourceLang: handler.langCode,
             sourceLangName: handler.name,
             isSameLanguage: targetLang === handler.langCode,
@@ -941,7 +968,7 @@ export async function translateCommentText(
   if (!translated) {
     try {
       const fallbackUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(
-        trimmed,
+        maskedText,
       )}&langpair=autodetect|${encodeURIComponent(targetLang)}`;
       const fallbackRes = await fetch(fallbackUrl);
       if (fallbackRes.ok) {
@@ -957,7 +984,12 @@ export async function translateCommentText(
   }
 
   // Language & recognition analysis
-  const finalTranslated = (translated || trimmed).trim();
+  const restoredTranslated = translated
+    ? hasLinks
+      ? restore(translated)
+      : translated
+    : trimmed;
+  const finalTranslated = restoredTranslated.trim() || trimmed;
   const normalizedDetected = (detectedLang || "und").toLowerCase().split("-")[0];
   const normalizedTarget = targetLang.toLowerCase().split("-")[0];
 

@@ -9,7 +9,6 @@ import {
   useRef,
   useState,
   type FormEvent,
-  type ReactNode,
 } from "react";
 import {
   addDoc,
@@ -73,6 +72,7 @@ import {
   getLanguageName,
   type TranslationResult,
 } from "@/lib/translator";
+import { tokenizeCommentText } from "@/lib/comment-links";
 
 type CommentRecord = {
   id: string;
@@ -304,36 +304,47 @@ function StaffIdentity({
   );
 }
 
-function MentionText({ content }: { content: string }) {
-  const nodes: ReactNode[] = [];
-  const mentionPattern = /(^|[^a-z0-9_.-])(@[a-z0-9_-]{3,20})(?![a-z0-9_-])/gi;
-  let cursor = 0;
+function MentionText({
+  content,
+  allowLinks = false,
+}: {
+  content: string;
+  allowLinks?: boolean;
+}) {
+  const tokens = tokenizeCommentText(content);
 
-  for (const match of content.matchAll(mentionPattern)) {
-    const matchIndex = match.index ?? 0;
-    const prefix = match[1];
-    const mention = match[2];
-    const mentionIndex = matchIndex + prefix.length;
+  return (
+    <>
+      {tokens.map((token, index) => {
+        if (token.type === "mention") {
+          return (
+            <span
+              key={`mention-${index}-${token.value}`}
+              className="font-medium text-[#8a2ae3]"
+            >
+              {token.value}
+            </span>
+          );
+        }
 
-    if (mentionIndex > cursor) {
-      nodes.push(content.slice(cursor, mentionIndex));
-    }
-    nodes.push(
-      <span
-        key={`${mentionIndex}-${mention}`}
-        className="font-medium text-[#8a2ae3]"
-      >
-        {mention}
-      </span>,
-    );
-    cursor = mentionIndex + mention.length;
-  }
+        if (token.type === "link" && allowLinks) {
+          return (
+            <a
+              key={`link-${index}-${token.href}`}
+              href={token.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-sm font-medium text-[#8a2ae3] underline decoration-[#8a2ae3]/60 underline-offset-2 [overflow-wrap:anywhere] transition-colors hover:text-white hover:decoration-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8a2ae3]"
+            >
+              {token.display}
+            </a>
+          );
+        }
 
-  if (cursor < content.length) {
-    nodes.push(content.slice(cursor));
-  }
-
-  return <>{nodes}</>;
+        return token.type === "link" ? token.display : token.value;
+      })}
+    </>
+  );
 }
 
 function getEntryImages(item: {
@@ -2137,6 +2148,7 @@ export default function CommentsSection({
                                 ? translations[comment.id].translatedText
                                 : comment.content
                             }
+                            allowLinks={!isDeletedAuthor && Boolean(comment.authorId) && Object.prototype.hasOwnProperty.call(staffProfiles, comment.authorId)}
                           />
                         </p>
 
@@ -2605,6 +2617,7 @@ export default function CommentsSection({
                                             ? translations[reply.id].translatedText
                                             : reply.content
                                         }
+                                        allowLinks={!isDeletedReplyAuthor && Boolean(reply.authorId) && Object.prototype.hasOwnProperty.call(staffProfiles, reply.authorId)}
                                       />
                                     </p>
 
