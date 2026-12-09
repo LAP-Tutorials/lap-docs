@@ -14,7 +14,8 @@ export default function Footer() {
             src="/logos/lap-logo-white.png"
             alt={`${SITE_NAME} logo`}
             width={120}
-            height={30}
+            height={120}
+            className="h-auto w-[120px] max-w-full shrink-0 self-start"
           />
 
           <div className="flex flex-col md:flex-row gap-8 lg:flex-row max-w-[63.125rem] w-full">

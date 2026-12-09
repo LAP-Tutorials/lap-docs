@@ -73,7 +73,7 @@ export default function Header() {
             className="flex items-center gap-3 w-fit"
           >
             <Image
-              className="w-10 md:w-12 h-auto"
+              className="h-auto w-10 shrink-0 md:w-12"
               src="/logos/LAP-Logo-Transparent.png"
               alt={`${SITE_NAME} logo`}
               width={600}

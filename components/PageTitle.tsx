@@ -25,17 +25,19 @@ export default function PageTitle({
     <div className="max-w-[95rem] w-full mx-auto">
       <h1 className={className}>{children}</h1>
       {imgSrc && (
-        <Image
-          src={imgSrc}
-          alt={decorative ? "" : (imgAlt ?? "")}
-          aria-hidden={decorative}
-          width={imageWidth}
-          height={imageHeight}
-          priority={priority}
-          unoptimized
-          sizes="100vw"
-          className="py-6 md:py-12 h-full w-full"
-        />
+        <div className="py-6 md:py-12">
+          <Image
+            src={imgSrc}
+            alt={decorative ? "" : (imgAlt ?? "")}
+            aria-hidden={decorative}
+            width={imageWidth}
+            height={imageHeight}
+            priority={priority}
+            unoptimized
+            sizes="100vw"
+            className="block h-auto w-full"
+          />
+        </div>
       )}
     </div>
   );
