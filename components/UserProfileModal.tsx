@@ -333,7 +333,7 @@ export default function UserProfileModal({
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-4 min-w-0">
             {/* Avatar */}
-            <div className="relative flex h-16 w-16 sm:h-18 sm:w-18 shrink-0 items-center justify-center overflow-hidden border border-white/25 bg-white/10 shadow-lg">
+            <div className="lap-seasonal-avatar relative flex h-16 w-16 sm:h-18 sm:w-18 shrink-0 items-center justify-center overflow-hidden border border-white/25 bg-white/10 shadow-lg">
               {profile?.photoURL ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img

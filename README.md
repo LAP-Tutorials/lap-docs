@@ -26,6 +26,18 @@ Open [localhost:3000](http://localhost:3000). To load real articles or test sign
 
 Run `npm run build` to check the production build. See [Testing](docs/codebase/TESTING.md) for the browser tests and what to check by hand.
 
+### Preview the seasonal details
+
+The logo, mission banner, selected buttons and profile accents follow the Ghana
+(UTC) calendar automatically: Christmas (December 1–26), New Year (December 27–January 7),
+Ghana Independence (March 1–7), and Easter (Good Friday through Easter Monday).
+Outside those dates, the standard design is unchanged.
+
+With `npm run dev`, add `?season=christmas`, `?season=new-year`,
+`?season=ghana-independence`, `?season=easter`, or `?season=none` to the
+homepage or account URL and reload. Production ignores the override. To test the
+calendar, run `node --experimental-strip-types --test lib/seasonal-theme.test.mts`.
+
 ## Developer guide
 
 1. [Stack and commands](docs/codebase/STACK.md)

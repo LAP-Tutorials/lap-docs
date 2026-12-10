@@ -1,5 +1,7 @@
 import Container from "@/components/ui/container";
 import "./globals.css";
+import "./seasonal.css";
+import SeasonalTheme from "@/components/SeasonalTheme";
 import type { Metadata, Viewport } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -179,6 +181,7 @@ export default function RootLayout({
         />
       </head>
       <body suppressHydrationWarning>
+        <SeasonalTheme />
         <PublicAuthProvider>
           <JsonLd data={[buildWebsiteSchema(), buildOrganizationSchema()]} />
           <Container>

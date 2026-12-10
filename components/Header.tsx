@@ -21,6 +21,7 @@ import { db } from "@/lib/firebase";
 import { SITE_NAME } from "@/lib/seo";
 import { usePublicAuth } from "@/lib/public-auth-context";
 import NotificationBell from "./NotificationBell";
+import SeasonalMark from "./SeasonalMark";
 
 export default function Header() {
   const [allArticles, setAllArticles] = useState<SearchItem[]>([]);
@@ -72,14 +73,17 @@ export default function Header() {
             aria-label={`${SITE_NAME} home`}
             className="flex items-center gap-3 w-fit"
           >
-            <Image
-              className="h-auto w-10 shrink-0 md:w-12"
-              src="/logos/LAP-Logo-Transparent.png"
-              alt={`${SITE_NAME} logo`}
-              width={600}
-              height={600}
-              priority
-            />
+            <span className="relative inline-flex shrink-0">
+              <Image
+                className="h-auto w-10 shrink-0 md:w-12"
+                src="/logos/LAP-Logo-Transparent.png"
+                alt={`${SITE_NAME} logo`}
+                width={600}
+                height={600}
+                priority
+              />
+              <SeasonalMark className="lap-seasonal-logo-mark" />
+            </span>
             <span className="sr-only">{SITE_NAME}</span>
           </Link>
         </div>
@@ -152,7 +156,7 @@ export default function Header() {
                     <img
                       src={accountPhotoURL}
                       alt="Your profile picture"
-                      className="h-5 w-5 rounded-full object-cover"
+                      className="lap-seasonal-avatar h-5 w-5 rounded-full object-cover"
                       referrerPolicy="no-referrer"
                     />
                   ) : (
@@ -230,7 +234,7 @@ export default function Header() {
               <img
                 src={accountPhotoURL}
                 alt="Your profile picture"
-                className="h-6 w-6 rounded-full object-cover"
+                className="lap-seasonal-avatar h-6 w-6 rounded-full object-cover"
                 referrerPolicy="no-referrer"
               />
             ) : (

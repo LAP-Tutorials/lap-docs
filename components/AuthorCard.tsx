@@ -53,7 +53,7 @@ function AuthorCard({ authorData }) {
       <div className="flex flex-col items-center md:flex-row md:items-start">
         <div className="avatar-container mb-4 md:mb-0 md:mr-20">
           <Image
-            className="w-full max-w-[240px] h-auto rounded-full"
+            className="lap-seasonal-avatar w-full max-w-[240px] h-auto rounded-full"
             src={authorData.avatar || "/default-avatar.png"}
             alt={authorData.imgAlt}
             width={150}

@@ -46,7 +46,7 @@ const fieldClassName =
   "reader-auth-field w-full border-0 border-b border-white/40 bg-transparent px-0 py-3 text-lg text-white outline-none transition-colors duration-300 placeholder:text-white/25 focus:border-[#8a2ae3] focus:ring-0";
 
 const primaryButtonClassName =
-  "group inline-flex min-h-16 w-full items-center justify-between bg-white px-5 font-semibold uppercase text-black transition-colors duration-300 hover:bg-[#8a2ae3] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8a2ae3] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-40";
+  "lap-seasonal-button group inline-flex min-h-16 w-full items-center justify-between bg-white px-5 font-semibold uppercase text-black transition-colors duration-300 hover:bg-[#8a2ae3] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8a2ae3] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-40";
 const CMS_PROFILE_URL = "https://cms.lap.onl/admin/profile";
 
 async function checkCurrentDevice() {
@@ -689,7 +689,7 @@ export default function AccountPage() {
             ) : (
               <>
                 <div className="flex items-center gap-5 border-b border-white/25 pb-8">
-              <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden bg-white/10">
+              <div className="lap-seasonal-avatar flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden bg-white/10">
                 {photoURL ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
