@@ -1,6 +1,5 @@
 import Container from "@/components/ui/container";
 import "./globals.css";
-import "./seasonal.css";
 import SeasonalTheme from "@/components/SeasonalTheme";
 import type { Metadata, Viewport } from "next";
 import Header from "@/components/Header";
@@ -61,11 +60,6 @@ export const metadata: Metadata = {
     google: "fba4fc7d928e4cc6",
   },
   icons: {
-    icon: [
-      { url: "/favicon.ico" },
-      { url: "/icons/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/icons/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-    ],
     apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
   },
   robots: {
@@ -117,6 +111,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`scroll-smooth ${generalSans.variable}`}>
       <head>
+        <link id="lap-favicon" rel="icon" href="/favicon.ico" type="image/x-icon" />
         <Script
           id="hydration-recovery"
           strategy="beforeInteractive"
@@ -181,15 +176,16 @@ export default function RootLayout({
         />
       </head>
       <body suppressHydrationWarning>
-        <SeasonalTheme />
         <PublicAuthProvider>
           <JsonLd data={[buildWebsiteSchema(), buildOrganizationSchema()]} />
-          <Container>
-            <Header />
-            {children}
-            <Footer />
-            <CookieBanner />
-          </Container>
+          <SeasonalTheme>
+            <Container>
+              <Header />
+              {children}
+              <Footer />
+              <CookieBanner />
+            </Container>
+          </SeasonalTheme>
         </PublicAuthProvider>
       </body>
     </html>

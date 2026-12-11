@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
+import SeasonalLogo from "./SeasonalLogo";
 import {
   collection,
   doc,
@@ -333,7 +333,7 @@ export default function UserProfileModal({
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-4 min-w-0">
             {/* Avatar */}
-            <div className="lap-seasonal-avatar relative flex h-16 w-16 sm:h-18 sm:w-18 shrink-0 items-center justify-center overflow-hidden border border-white/25 bg-white/10 shadow-lg">
+            <div className="relative flex h-16 w-16 sm:h-18 sm:w-18 shrink-0 items-center justify-center overflow-hidden border border-white/25 bg-white/10 shadow-lg">
               {profile?.photoURL ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -363,7 +363,7 @@ export default function UserProfileModal({
                     className="inline-flex h-4 w-4 shrink-0 items-center justify-center"
                     title={`L.A.P ${roleMeta?.label}`}
                   >
-                    <Image
+                    <SeasonalLogo
                       src="/logos/LAP-Logo-Transparent.png"
                       alt=""
                       width={16}
