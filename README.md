@@ -26,6 +26,12 @@ Open [localhost:3000](http://localhost:3000). To load real articles or test sign
 
 Run `npm run build` to check the production build. See [Testing](docs/codebase/TESTING.md) for the browser tests and what to check by hand.
 
+### Preview the seasonal details
+
+The header logo, footer logo, homepage subscribe card logo, staff badges, and browser tab icon follow the Ghana (UTC) calendar automatically across Ghanaian national celebrations (`ghana-independence`, `constitution-day`, `workers-day`, `africa-day`, `republic-day`, `founders-day`, `nkrumah-day`, `farmers-day`) and global cultural and religious festivities (`new-year`, `lunar-new-year`, `valentines`, `womens-day`, `holi`, `eid-al-fitr`, `easter`, `earth-day`, `eid-al-adha`, `mid-autumn`, `halloween`, `diwali`, `hanukkah`, `christmas`).
+
+With `npm run dev`, add `?season=<slug>` (for example `?season=christmas`, `?season=ghana-independence`, `?season=eid-al-fitr`, `?season=farmers-day`, or `?season=none`) to the homepage or account URL and reload. Production ignores the override. To test the calendar, run `node --experimental-strip-types --test lib/seasonal-theme.test.mts`.
+
 ## Developer guide
 
 1. [Stack and commands](docs/codebase/STACK.md)
