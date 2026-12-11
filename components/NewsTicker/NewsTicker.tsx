@@ -1,5 +1,3 @@
-import SeasonalMark from "@/components/SeasonalMark";
-
 // Static mission statements
 const news = [
   "Welcome to L.A.P - Docs. Our mission is to provide clear tutorials that are easy to understand, follow, and put into practice.",
@@ -11,7 +9,6 @@ export default function NewsTicker() {
   return (
     <div className="flex bg-[#8a2ae3] text-white py-5 max-w-[95rem] w-full mx-auto relative overflow-hidden">
       <div className="bg-[#8a2ae3] z-10 px-6 absolute left-0 top-0 h-full flex items-center">
-        <SeasonalMark className="lap-seasonal-banner-mark" />
         <span className="flex gap-2 bg-[#8a2ae3] font-semibold uppercase whitespace-nowrap">
           <p>MISSION:</p>
         </span>

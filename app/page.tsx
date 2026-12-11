@@ -131,6 +131,7 @@ export default async function Home() {
         imageWidth={1520}
         imageHeight={216}
         priority
+        seasonalWordmark
       >
         L.A.P - Docs
       </PageTitle>

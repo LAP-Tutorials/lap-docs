@@ -181,15 +181,16 @@ export default function RootLayout({
         />
       </head>
       <body suppressHydrationWarning>
-        <SeasonalTheme />
         <PublicAuthProvider>
           <JsonLd data={[buildWebsiteSchema(), buildOrganizationSchema()]} />
-          <Container>
-            <Header />
-            {children}
-            <Footer />
-            <CookieBanner />
-          </Container>
+          <SeasonalTheme>
+            <Container>
+              <Header />
+              {children}
+              <Footer />
+              <CookieBanner />
+            </Container>
+          </SeasonalTheme>
         </PublicAuthProvider>
       </body>
     </html>

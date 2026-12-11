@@ -1,75 +1,118 @@
-/* Keep brand colors and layout intact; these tokens are only for decoration. */
 [data-lap-season="christmas"] {
-  --lap-season-ink: #a2dbc2;
-  --lap-season-accent: #81ba9f;
+  --lap-wordmark-detail: url("/logos/seasonal/details/christmas.webp?v=2");
 }
+
 [data-lap-season="new-year"] {
-  --lap-season-ink: #ffdc9a;
-  --lap-season-accent: #d3aa62;
+  --lap-wordmark-detail: url("/logos/seasonal/details/new-year.webp?v=2");
 }
+
+[data-lap-season="constitution-day"] {
+  --lap-wordmark-detail: url("/logos/seasonal/details/constitution-day.webp?v=2");
+}
+
+[data-lap-season="lunar-new-year"] {
+  --lap-wordmark-detail: url("/logos/seasonal/details/lunar-new-year.webp?v=2");
+}
+
+[data-lap-season="valentines"] {
+  --lap-wordmark-detail: url("/logos/seasonal/details/valentines.webp?v=2");
+}
+
 [data-lap-season="ghana-independence"] {
-  --lap-season-ink: #ffdc9a;
-  --lap-season-accent: #d3aa62;
+  --lap-wordmark-detail: url("/logos/seasonal/details/ghana-independence.webp?v=2");
 }
+
+[data-lap-season="womens-day"] {
+  --lap-wordmark-detail: url("/logos/seasonal/details/womens-day.webp?v=2");
+}
+
+[data-lap-season="holi"] {
+  --lap-wordmark-detail: url("/logos/seasonal/details/holi.webp?v=2");
+}
+
+[data-lap-season="eid-al-fitr"] {
+  --lap-wordmark-detail: url("/logos/seasonal/details/eid-al-fitr.webp?v=2");
+}
+
 [data-lap-season="easter"] {
-  --lap-season-ink: #e0c7ff;
-  --lap-season-accent: #b49cdb;
+  --lap-wordmark-detail: url("/logos/seasonal/details/easter.webp?v=2");
 }
 
-.lap-seasonal-mark,
-.lap-seasonal-mark [data-season-mark] {
-  display: none;
+[data-lap-season="earth-day"] {
+  --lap-wordmark-detail: url("/logos/seasonal/details/earth-day.webp?v=2");
 }
 
-[data-lap-season] .lap-seasonal-mark {
-  display: block;
-  color: var(--lap-season-ink);
+[data-lap-season="workers-day"] {
+  --lap-wordmark-detail: url("/logos/seasonal/details/workers-day.webp?v=2");
+}
+
+[data-lap-season="africa-day"] {
+  --lap-wordmark-detail: url("/logos/seasonal/details/africa-day.webp?v=2");
+}
+
+[data-lap-season="eid-al-adha"] {
+  --lap-wordmark-detail: url("/logos/seasonal/details/eid-al-adha.webp?v=2");
+}
+
+[data-lap-season="republic-day"] {
+  --lap-wordmark-detail: url("/logos/seasonal/details/republic-day.webp?v=2");
+}
+
+[data-lap-season="founders-day"] {
+  --lap-wordmark-detail: url("/logos/seasonal/details/founders-day.webp?v=2");
+}
+
+[data-lap-season="nkrumah-day"] {
+  --lap-wordmark-detail: url("/logos/seasonal/details/nkrumah-day.webp?v=2");
+}
+
+[data-lap-season="mid-autumn"] {
+  --lap-wordmark-detail: url("/logos/seasonal/details/mid-autumn.webp?v=2");
+}
+
+[data-lap-season="halloween"] {
+  --lap-wordmark-detail: url("/logos/seasonal/details/halloween.webp?v=2");
+}
+
+[data-lap-season="diwali"] {
+  --lap-wordmark-detail: url("/logos/seasonal/details/diwali.webp?v=2");
+}
+
+[data-lap-season="hanukkah"] {
+  --lap-wordmark-detail: url("/logos/seasonal/details/hanukkah.webp?v=2");
+}
+
+[data-lap-season="farmers-day"] {
+  --lap-wordmark-detail: url("/logos/seasonal/details/farmers-day.webp?v=2");
+}
+
+[data-lap-season] .lap-seasonal-wordmark::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -12%;
+  left: -0.15%;
+  width: 6.4%;
+  aspect-ratio: 3 / 2;
+  background: var(--lap-wordmark-detail) center / contain no-repeat;
   pointer-events: none;
 }
 
-[data-lap-season="christmas"] [data-season-mark="christmas"],
-[data-lap-season="new-year"] [data-season-mark="new-year"],
-[data-lap-season="ghana-independence"] [data-season-mark="ghana-independence"],
-[data-lap-season="easter"] [data-season-mark="easter"] {
-  display: inline;
+[data-lap-season]:is([data-lap-season="valentines"], [data-lap-season="easter"], [data-lap-season="eid-al-adha"], [data-lap-season="diwali"], [data-lap-season="hanukkah"], [data-lap-season="farmers-day"]) .lap-seasonal-wordmark::before {
+  top: auto;
+  bottom: 4%;
+  left: 5%;
+  width: 5.6%;
 }
 
-.lap-seasonal-logo-mark {
-  position: absolute;
-  z-index: 1;
-  top: -0.2rem;
-  right: -0.2rem;
-  width: 1.05rem;
-  height: 1.05rem;
-  border-radius: 50%;
-  background: #20182a;
-  box-shadow: 0 0 0 1px #e1d7ed40;
-}
-
-.lap-seasonal-banner-mark {
-  position: absolute;
-  left: 0.28rem;
-  width: 1.02rem;
-  height: 1.02rem;
-}
-
-[data-lap-season] .lap-seasonal-button {
-  background-image: linear-gradient(var(--lap-season-accent), var(--lap-season-accent));
-  background-repeat: no-repeat;
-  background-position: 1.25rem bottom;
-  background-size: 1.75rem 2px;
-}
-
-[data-lap-season] .lap-seasonal-avatar {
-  outline: 1px solid var(--lap-season-accent);
-  outline-offset: 2px;
+[data-lap-season]:is([data-lap-season="new-year"], [data-lap-season="holi"], [data-lap-season="lunar-new-year"]) .lap-seasonal-wordmark::before {
+  left: 2.5%;
+  top: -16%;
+  width: 7.2%;
 }
 
 @media (forced-colors: active) {
-  [data-lap-season] .lap-seasonal-mark {
-    display: none;
-  }
-  [data-lap-season] .lap-seasonal-avatar {
-    outline: none;
+  [data-lap-season] .lap-seasonal-wordmark::before {
+    content: none;
   }
 }

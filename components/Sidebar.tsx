@@ -1,6 +1,5 @@
-import Image from "next/image";
-
 import PopularArticles from "./PopularArticles";
+import SeasonalLogo from "./SeasonalLogo";
 import { Button } from "./ui/button";
 import magazineCover from "@/public/logos/LAP-Logo-Color.png";
 import { getPublishedArticles } from "@/lib/content";
@@ -55,10 +54,13 @@ export default async function Sidebar() {
     <aside>
       <h3 className="uppercase font-semibold mb-2">Subscribe To</h3>
       <p className="text-4xl font-semibold">{SITE_NAME}</p>
-      <Image
-        className="w-[20rem] pt-8 pb-4"
+      <SeasonalLogo
+        withBackground
+        className="w-[20rem] h-auto pt-8 pb-4"
         src={magazineCover}
         alt={`${SITE_NAME} logo`}
+        width={640}
+        height={640}
       />
       <Button
         asChild

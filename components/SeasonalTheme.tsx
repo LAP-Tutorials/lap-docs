@@ -1,11 +1,17 @@
 "use client";
 
-import { useEffect } from "react";
-import { getSeason, millisecondsToNextDay, parseSeasonPreview } from "@/lib/seasonal-theme";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { getSeason, millisecondsToNextDay, parseSeasonPreview, type SeasonChoice } from "@/lib/seasonal-theme";
 
-// Decorate the already-rendered page. No date-dependent server markup, cookies,
-// network requests, or route cache changes, including on pre-rendered pages.
-export default function SeasonalTheme() {
+const SeasonContext = createContext<SeasonChoice>("none");
+
+export function useSeason() {
+  return useContext(SeasonContext);
+}
+
+export default function SeasonalTheme({ children }: { children: ReactNode }) {
+  const [season, setSeason] = useState<SeasonChoice>("none");
+
   useEffect(() => {
     const body = document.body;
     let timer: number | undefined;
@@ -16,10 +22,11 @@ export default function SeasonalTheme() {
       const preview = process.env.NODE_ENV === "development"
         ? parseSeasonPreview(new URLSearchParams(window.location.search).get("season"))
         : undefined;
-      const season = preview ?? getSeason(now);
+      const activeSeason = preview ?? getSeason(now);
 
-      if (season === "none") body.removeAttribute("data-lap-season");
-      else body.dataset.lapSeason = season;
+      if (activeSeason === "none") body.removeAttribute("data-lap-season");
+      else body.dataset.lapSeason = activeSeason;
+      setSeason(activeSeason);
 
       timer = window.setTimeout(syncSeason, millisecondsToNextDay(now));
     };
@@ -39,5 +46,5 @@ export default function SeasonalTheme() {
     };
   }, []);
 
-  return null;
+  return <SeasonContext.Provider value={season}>{children}</SeasonContext.Provider>;
 }

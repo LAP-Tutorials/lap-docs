@@ -91,7 +91,7 @@ export default function LatestPosts({
                 </div>
                 <Link
                   href={latestArticle.topicPath}
-                  className="lap-seasonal-button px-3 py-2 border border-white rounded-full w-fit hover:bg-white hover:text-black transition"
+                  className="px-3 py-2 border border-white rounded-full w-fit hover:bg-white hover:text-black transition"
                 >
                   <p className="uppercase">{latestArticle.label}</p>
                 </Link>
@@ -160,7 +160,7 @@ export default function LatestPosts({
                     </div>
                     <Link
                       href={article.topicPath}
-                      className="lap-seasonal-button px-3 py-2 border border-white rounded-full w-fit hover:bg-white hover:text-black transition"
+                      className="px-3 py-2 border border-white rounded-full w-fit hover:bg-white hover:text-black transition"
                     >
                       <p className="uppercase">{article.label}</p>
                     </Link>
