@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import SeasonalLogo from "./SeasonalLogo";
 import {
   useCallback,
   useEffect,
@@ -286,7 +287,7 @@ function StaffIdentity({
           aria-label={`L.A.P ${presentation.label}`}
           title={`L.A.P ${presentation.label}`}
         >
-          <Image
+          <SeasonalLogo
             src="/logos/LAP-Logo-Transparent.png"
             alt=""
             width={20}

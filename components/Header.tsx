@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import menuLinks from "@/data/menu";
 import SocialSharing from "./SocialSharing";
 import Search, { SearchItem } from "./Search";
@@ -21,6 +20,7 @@ import { db } from "@/lib/firebase";
 import { SITE_NAME } from "@/lib/seo";
 import { usePublicAuth } from "@/lib/public-auth-context";
 import NotificationBell from "./NotificationBell";
+import SeasonalLogo from "./SeasonalLogo";
 
 export default function Header() {
   const [allArticles, setAllArticles] = useState<SearchItem[]>([]);
@@ -72,7 +72,7 @@ export default function Header() {
             aria-label={`${SITE_NAME} home`}
             className="flex items-center gap-3 w-fit"
           >
-            <Image
+            <SeasonalLogo
               className="h-auto w-10 shrink-0 md:w-12"
               src="/logos/LAP-Logo-Transparent.png"
               alt={`${SITE_NAME} logo`}

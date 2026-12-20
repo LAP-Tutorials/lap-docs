@@ -1,7 +1,6 @@
-const CACHE_NAME = 'lap-docs-cache-v3';
+const CACHE_NAME = 'lap-docs-cache-v4';
 const ASSETS = [
-  '/icons/favicon-32x32.png',
-  '/icons/favicon-16x16.png',
+  '/favicon.ico',
   '/icons/android-chrome-192x192.png',
   '/icons/android-chrome-512x512.png',
 ];
