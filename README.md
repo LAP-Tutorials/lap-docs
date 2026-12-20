@@ -1,19 +1,16 @@
 # LAP Docs
 
-[LAP Docs](https://lap.onl) is the public site for LAP articles, videos and community discussions.
+[LAP Docs](https://lap.onl) is the public home for LAP tutorials, videos, and community discussions.
 
-## Use the site
+## Find a guide
 
-- Open [Posts](https://lap.onl/posts) to browse the archive. Use the search button in the header to find a post or follow a topic link to see related posts.
-- Open [Team](https://lap.onl/team) to see who contributes to LAP. Choose a team member to see their profile and posts.
-- Open a post to read it, watch any embedded video, or share its link. On a video that offers captions, use the YouTube player's **CC** button.
-- Open [Account](https://lap.onl/account) to sign in, create an account or reset your password. Use this page to update your profile and handle or manage account deletion.
-- Sign in to comment, react to posts and comments, and see notifications. Use a comment's report action to send it for review. Use the translation option when it is available on a comment.
-- Read the [Community Guidelines](https://lap.onl/community-guidelines), [Privacy Policy](https://lap.onl/privacy-policy) and [Terms of Service](https://lap.onl/terms-of-service) from the site footer.
+- Browse [Posts](https://lap.onl/posts), use the search button, or open a topic to find related guides.
+- Open a post to read it, watch its video if it has one, or share the link.
+- Visit [Team](https://lap.onl/team) to see who contributes and find their posts.
 
-LAP staff write and review posts in a separate CMS. Published posts appear here.
+## How the site works
 
-## Run the site locally
+The LAP team writes and publishes guides. Published guides appear in Posts and under their topics. You don’t need an account to read them. Sign in from [Account](https://lap.onl/account) to comment, react, or see your notifications.
 
 Install Node.js 22 and npm. From the root of this repository, run:
 
