@@ -17,6 +17,8 @@ import {
   SITE_HOME_URL,
   SITE_LOCALE,
   SITE_NAME,
+  SITE_HOME_TITLE,
+  SITE_TWITTER_HANDLE,
   SITE_URL,
   buildOrganizationSchema,
   buildWebsiteSchema,
@@ -48,7 +50,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
   title: {
-    default: SITE_NAME,
+    default: SITE_HOME_TITLE,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
@@ -74,7 +76,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: SITE_NAME,
+    title: SITE_HOME_TITLE,
     description: SITE_DESCRIPTION,
     url: SITE_HOME_URL,
     siteName: SITE_NAME,
@@ -91,7 +93,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: SITE_NAME,
+    site: SITE_TWITTER_HANDLE,
+    title: SITE_HOME_TITLE,
     description: SITE_DESCRIPTION,
     images: [DEFAULT_TWITTER_IMAGE_PATH],
   },
@@ -112,6 +115,8 @@ export default function RootLayout({
     <html lang="en" className={`scroll-smooth ${generalSans.variable}`}>
       <head>
         <link id="lap-favicon" rel="icon" href="/favicon.ico" type="image/x-icon" />
+        <link id="lap-favicon-png" rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+        <link id="lap-favicon-svg" rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
         <Script
           id="hydration-recovery"
           strategy="beforeInteractive"

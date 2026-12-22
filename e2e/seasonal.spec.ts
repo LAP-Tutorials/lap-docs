@@ -9,11 +9,13 @@ test("the logos and favicon change at Ghana midnight while the default title sta
   const headerLogo = page.locator("header").getByRole("img", { name: /logo/ });
   const footerLogo = page.locator("footer").getByRole("img", { name: /logo/ });
   const wordmark = page.locator('img[src="/images/titles/lap-docs.svg"]');
-  const favicon = page.locator('link[rel="icon"]');
+  const favicon = page.locator('#lap-favicon');
   await expect(headerLogo).toHaveAttribute("src", /^\/logos\/seasonal\/christmas\.svg(?:\?|$)/);
   await expect(footerLogo).toHaveAttribute("src", /^\/logos\/seasonal\/white\/christmas\.svg(?:\?|$)/);
   await expect(wordmark).toBeVisible();
   await expect(favicon).toHaveAttribute("href", "/logos/seasonal/favicon/christmas.ico");
+  await expect(page.locator("#lap-favicon-png")).toHaveAttribute("href", "/logos/seasonal/favicon/christmas.ico");
+  await expect(page.locator("#lap-favicon-svg")).toHaveAttribute("href", "/logos/seasonal/christmas.svg");
   const logoBounds = await headerLogo.boundingBox();
 
   await page.clock.pauseAt(new Date("2026-12-26T23:59:56Z"));
@@ -29,7 +31,7 @@ test("the logos and favicon change at Ghana midnight while the default title sta
 test("dev preview swaps the mobile logo artwork without changing account controls", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/account?season=easter");
-  const favicon = page.locator('link[rel="icon"]');
+  const favicon = page.locator('#lap-favicon');
   const logo = page.locator("header").getByRole("img", { name: /logo/ });
   const button = page.getByRole("button", { name: "Sign in", exact: true });
   await expect(favicon).toHaveAttribute("href", "/logos/seasonal/favicon/easter.ico");
@@ -42,6 +44,8 @@ test("dev preview swaps the mobile logo artwork without changing account control
 
   await page.goto("/account?season=none");
   await expect(favicon).toHaveAttribute("href", "/favicon.ico");
+  await expect(page.locator("#lap-favicon-png")).toHaveAttribute("href", "/favicon-32x32.png");
+  await expect(page.locator("#lap-favicon-svg")).toHaveAttribute("href", "/favicon.svg");
   await expect(logo).not.toHaveAttribute("src", /\/logos\/seasonal\//);
   await expect(button).toHaveCSS("background-image", "none");
   await expect(button).toHaveCSS("color", seasonalColor);

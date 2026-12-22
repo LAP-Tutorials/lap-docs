@@ -1,4 +1,6 @@
 export const SITE_NAME = "L.A.P - Docs";
+export const SITE_HOME_TITLE = "L.A.P - Docs | Step-by-Step Tech Tutorials and Guides";
+export const SITE_TWITTER_HANDLE = "@LlewellynAdont1";
 export const SITE_ALTERNATE_NAMES = ["L.A.P Docs", "LAP Docs"];
 export const SITE_URL = "https://lap.onl";
 export const SITE_HOME_URL = `${SITE_URL}/`;

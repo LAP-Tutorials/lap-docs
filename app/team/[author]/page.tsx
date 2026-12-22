@@ -12,6 +12,7 @@ import {
 import {
   SITE_LOCALE,
   SITE_NAME,
+  SITE_TWITTER_HANDLE,
   SITE_WEBSITE_ID,
   absoluteUrl,
   buildBreadcrumbSchema,
@@ -107,6 +108,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
+      site: SITE_TWITTER_HANDLE,
       title: authorData.name,
       description: authorDescription,
       images: [absoluteUrl(authorData.avatar)],

@@ -44,6 +44,13 @@ export default function SeasonalTheme({ children }: { children: ReactNode }) {
     const favicon = document.getElementById("lap-favicon");
     const href = season === "none" ? "/favicon.ico" : `/logos/seasonal/favicon/${season}.ico`;
     if (favicon && favicon.getAttribute("href") !== href) favicon.setAttribute("href", href);
+    const png = document.getElementById("lap-favicon-png");
+    if (png) {
+      png.setAttribute("href", season === "none" ? "/favicon-32x32.png" : href);
+      png.setAttribute("type", season === "none" ? "image/png" : "image/x-icon");
+    }
+    const svg = document.getElementById("lap-favicon-svg");
+    if (svg) svg.setAttribute("href", season === "none" ? "/favicon.svg" : `/logos/seasonal/${season}.svg`);
   }, [season]);
 
   return <SeasonContext.Provider value={season}>{children}</SeasonContext.Provider>;

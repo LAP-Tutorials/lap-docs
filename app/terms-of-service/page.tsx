@@ -6,6 +6,7 @@ import {
   DEFAULT_TWITTER_IMAGE_PATH,
   SITE_LOCALE,
   SITE_NAME,
+  SITE_TWITTER_HANDLE,
   absoluteUrl,
   buildBreadcrumbSchema,
 } from "@/lib/seo";
@@ -32,6 +33,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: SITE_TWITTER_HANDLE,
     title: `Terms of Service | ${SITE_NAME}`,
     description: `Terms of Service for ${SITE_NAME}`,
     images: [DEFAULT_TWITTER_IMAGE_PATH],

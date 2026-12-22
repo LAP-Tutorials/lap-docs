@@ -10,6 +10,7 @@ import {
   DEFAULT_TWITTER_IMAGE_PATH,
   SITE_LOCALE,
   SITE_NAME,
+  SITE_TWITTER_HANDLE,
   SITE_WEBSITE_ID,
   absoluteUrl,
   buildBreadcrumbSchema,
@@ -36,6 +37,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: SITE_TWITTER_HANDLE,
     title: `Tutorial Posts | ${SITE_NAME}`,
     description: "Browse the latest L.A.P - Docs articles, tutorials, and guides.",
     images: [DEFAULT_TWITTER_IMAGE_PATH],

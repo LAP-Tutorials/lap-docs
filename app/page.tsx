@@ -16,13 +16,15 @@ import {
   SITE_HOME_URL,
   SITE_LOCALE,
   SITE_NAME,
+  SITE_HOME_TITLE,
+  SITE_TWITTER_HANDLE,
 } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: SITE_NAME,
+  title: { absolute: SITE_HOME_TITLE },
   description: SITE_DESCRIPTION,
   openGraph: {
-    title: SITE_NAME,
+    title: SITE_HOME_TITLE,
     description: SITE_DESCRIPTION,
     url: SITE_HOME_URL,
     siteName: SITE_NAME,
@@ -39,9 +41,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: SITE_NAME,
+    site: SITE_TWITTER_HANDLE,
+    title: SITE_HOME_TITLE,
     description: SITE_DESCRIPTION,
-    images: [DEFAULT_TWITTER_IMAGE_PATH],
+    images: [{ url: DEFAULT_TWITTER_IMAGE_PATH, alt: `${SITE_NAME}: Simplicity in Tech` }],
   },
   alternates: {
     canonical: SITE_HOME_URL,
