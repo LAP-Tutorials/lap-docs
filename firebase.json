@@ -1,0 +1,21 @@
+{
+  "apphosting": [
+    {
+      "backendId": "lap-docs",
+      "rootDir": ".",
+      "ignore": [
+        ".git",
+        ".github",
+        ".env*",
+        ".firebase",
+        ".next",
+        "node_modules",
+        "docs",
+        "e2e",
+        "test-results",
+        "firebase-debug*.log",
+        "netlify.toml"
+      ]
+    }
+  ]
+}

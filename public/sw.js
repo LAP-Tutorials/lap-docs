@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lap-docs-cache-v4';
+const CACHE_NAME = 'lap-docs-cache-v5';
 const ASSETS = [
   '/favicon.ico',
   '/icons/android-chrome-192x192.png',
@@ -63,7 +63,7 @@ self.addEventListener('fetch', (event) => {
     event.request.destination === 'document' ||
     (event.request.headers.get('accept') || '').includes('text/html');
 
-  if (isDocument || url.pathname.startsWith('/_next/') || url.pathname.startsWith('/api/')) {
+  if (isDocument || !ASSETS.includes(url.pathname)) {
     event.respondWith(fetch(event.request));
     return;
   }

@@ -163,7 +163,7 @@ export default function RootLayout({
             __html: `
               if ('serviceWorker' in navigator) {
                 window.addEventListener('load', function() {
-                  navigator.serviceWorker.register('/sw.js?v=3', { updateViaCache: 'none' }).then(function(reg) {
+                  navigator.serviceWorker.register('/sw.js?v=5', { updateViaCache: 'none' }).then(function(reg) {
                     console.log('SW registered:', reg.scope);
                     reg.update().catch(function() {});
                   }).catch(function(err) {

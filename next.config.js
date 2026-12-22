@@ -28,6 +28,20 @@ const nextConfig = {
         destination: "/",
         permanent: true,
       },
+      ...[
+        ["/magazine/:path*", "/posts/:path*"],
+        ["/articles/:path*", "/posts/:path*"],
+        ["/article/:path*", "/posts/:path*"],
+        ["/authors/:path*", "/team/:path*"],
+        ["/category/:path*", "/topics/:path*"],
+        ["/categories/:path*", "/topics/:path*"],
+      ].map(([source, destination]) => ({ source, destination, permanent: true })),
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.lap.onl" }],
+        destination: "https://lap.onl/:path*",
+        permanent: true,
+      },
     ];
   },
   async headers() {
@@ -35,6 +49,17 @@ const nextConfig = {
       return [];
     }
     return [
+      {
+        source: "/sw.js",
+        headers: [
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+          { key: "X-Robots-Tag", value: "noindex" },
+        ],
+      },
+      ...["/_next/static/:path*", "/fonts/:path*"].map((source) => ({
+        source,
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      })),
       {
         source: "/:path*",
         headers: [

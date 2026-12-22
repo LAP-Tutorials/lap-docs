@@ -1,4 +1,6 @@
 import "server-only";
+import { cache } from "react";
+import { versionedContentCache } from "./versioned-content-cache";
 
 import {
   DEFAULT_OG_IMAGE_PATH,
@@ -320,7 +322,7 @@ async function getCollectionDocuments(
         projectId,
       )}/databases/(default)/documents/${collectionId}?${params.toString()}`,
       {
-        next: { revalidate: 300 },
+        cache: "no-store",
       },
     );
 
@@ -343,7 +345,7 @@ async function getCollectionDocuments(
   return documents;
 }
 
-async function getPublicAuthorDocuments() {
+async function loadPublicAuthorDocuments() {
   try {
     const publicDocuments = await getCollectionDocuments("publicAuthors");
     // Migration bridge: before the companion CMS functions/rules are rolled out,
@@ -365,7 +367,7 @@ function normalizeRouteSlug(slug: string) {
   }
 }
 
-async function getPublishedArticleDocuments(): Promise<ContentDocument[]> {
+async function loadPublishedArticleDocuments(): Promise<ContentDocument[]> {
   const { apiKey, projectId } = getRequiredFirebaseConfig();
   const params = new URLSearchParams({ key: apiKey });
   const response = await fetch(
@@ -387,7 +389,7 @@ async function getPublishedArticleDocuments(): Promise<ContentDocument[]> {
           },
         },
       }),
-      next: { revalidate: 300 },
+      cache: "no-store",
     },
   );
 
@@ -410,6 +412,27 @@ async function getPublishedArticleDocuments(): Promise<ContentDocument[]> {
       : [];
   });
 }
+
+const getContentVersion = cache(async (): Promise<string | null> => {
+  const { apiKey, projectId } = getRequiredFirebaseConfig();
+  try {
+    const response = await fetch(
+      `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/databases/(default)/documents/publicSite/contentVersion?key=${encodeURIComponent(apiKey)}`,
+      { cache: "no-store" },
+    );
+    if (!response.ok) return null;
+    const document = await response.json() as { fields?: { revision?: { integerValue?: string } } };
+    return document.fields?.revision?.integerValue ?? null;
+  } catch {
+    return null;
+  }
+});
+
+const cachedAuthors = versionedContentCache(loadPublicAuthorDocuments);
+const cachedArticles = versionedContentCache(loadPublishedArticleDocuments);
+
+const getPublicAuthorDocuments = cache(async () => cachedAuthors(await getContentVersion()));
+const getPublishedArticleDocuments = cache(async () => cachedArticles(await getContentVersion()));
 
 function normalizeAuthorDoc(doc: ContentDocument): AuthorRecord {
   const data = doc.data;

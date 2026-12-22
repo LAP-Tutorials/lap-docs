@@ -19,9 +19,9 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). To load real articles or test sign-in, ask a maintainer for the approved Firebase web configuration and save it in an untracked `.env.local` file. The [integration guide](docs/codebase/INTEGRATIONS.md) lists the settings the app reads. Use a test account and test project when changing data.
+Open [localhost:3000](http://localhost:3000). To load real articles or test sign-in, ask a maintainer for the approved Firebase web configuration and save it in an untracked `.env.local` file. Use a test account and test project when changing data.
 
-Run `npm run build` to check the production build. See [Testing](docs/codebase/TESTING.md) for the browser tests and what to check by hand.
+Run `npm run build` to check the production build and `npm run test:e2e` to run the browser tests.
 
 ### Preview the seasonal details
 
@@ -31,10 +31,4 @@ With `npm run dev`, add `?season=<slug>` (for example `?season=christmas`, `?sea
 
 ## Developer guide
 
-1. [Stack and commands](docs/codebase/STACK.md)
-2. [Where to find things](docs/codebase/STRUCTURE.md)
-3. [How the site works](docs/codebase/ARCHITECTURE.md)
-4. [Conventions](docs/codebase/CONVENTIONS.md)
-5. [Services and deployment](docs/codebase/INTEGRATIONS.md)
-6. [Testing](docs/codebase/TESTING.md)
-7. [Maintenance notes](docs/codebase/CONCERNS.md)
+The maintainers' guides are in the private LAP CMS repository.

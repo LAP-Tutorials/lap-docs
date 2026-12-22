@@ -1,0 +1,49 @@
+name: Deploy Docs to Firebase
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: lap-docs-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+
+      - name: Package public site source
+        run: |
+          git archive --format=zip --output="$RUNNER_TEMP/lap-docs.zip" HEAD -- . \
+            ':(exclude).github' ':(exclude).env*' ':(exclude)docs' \
+            ':(exclude)README.md' ':(exclude)e2e' ':(exclude)test-results' \
+            ':(exclude)netlify.toml'
+
+      - name: Authenticate to Google Cloud
+        id: auth
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          workload_identity_provider: projects/897960732857/locations/global/workloadIdentityPools/lap-docs-ci/providers/github
+          service_account: lap-docs-deployer@lap-docs-c9078.iam.gserviceaccount.com
+          create_credentials_file: false
+          export_environment_variables: false
+          token_format: access_token
+          access_token_lifetime: 1800s
+
+      - name: Build and roll out on Firebase App Hosting
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: node .github/scripts/deploy-apphosting.mjs "$RUNNER_TEMP/lap-docs.zip"
