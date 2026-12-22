@@ -1,0 +1,25 @@
+runConfig:
+  minInstances: 0
+
+env:
+  - variable: NEXT_PUBLIC_FIREBASE_API_KEY
+    value: "AIzaSyB4N6NwT9F9yfsWzHiu1fJgjnq4MPfSaFA"
+    availability: [BUILD, RUNTIME]
+  - variable: NEXT_PUBLIC_FIREBASE_PROJECT_ID
+    value: "lap-docs-c9078"
+    availability: [BUILD, RUNTIME]
+  - variable: NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
+    value: "lap-docs-c9078.firebasestorage.app"
+    availability: [BUILD, RUNTIME]
+  - variable: NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
+    value: "897960732857"
+    availability: [BUILD, RUNTIME]
+  - variable: NEXT_PUBLIC_FIREBASE_APP_ID
+    value: "1:897960732857:web:875f66b5a17e4096f61368"
+    availability: [BUILD, RUNTIME]
+  - variable: NEXT_PUBLIC_MEASURING_ID
+    value: "G-BDKC8ZPRPQ`"
+    availability: [BUILD, RUNTIME]
+  - variable: NEXT_PUBLIC_FIREBASE_APP_CHECK_SITE_KEY
+    value: "6LdayH4sAAAAAJP5r1ysjWyNbrERLjV6kumABr7u"
+    availability: [BUILD, RUNTIME]

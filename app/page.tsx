@@ -63,7 +63,7 @@ type Article = {
   publish: boolean;
 };
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 type AuthorType = {
   id: string;
